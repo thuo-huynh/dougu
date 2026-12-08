@@ -2,7 +2,17 @@
 
 A personal collection of small developer tools. Everything runs in the browser; nothing is sent to a server.
 
-**Tools:** JSON formatter, Base64, URL encoder, JWT decoder, hash generator, UUID generator (v4/v7), password generator, QR code (text and Wi-Fi), timestamp converter, color converter with contrast check, regex tester, text diff, case converter, word counter.
+**31 tools**
+
+- **Format:** JSON formatter, JSON ↔ YAML ↔ CSV, JSON → TypeScript, SQL formatter, Markdown preview
+- **Encode:** Base64, URL encoder, JWT decoder, hash generator, string escape, image → Base64
+- **Generate:** UUID (v4/v7), password, QR code, lorem ipsum and fake data
+- **Text:** regex tester, text diff, case converter, word counter, line tools
+- **Web:** timestamp, color, query string editor, cURL → fetch/axios, user-agent parser, HTTP status codes
+- **System:** cron parser, CIDR calculator, chmod calculator
+- **Numbers:** number base converter, byte converter
+
+Heavier libraries (`yaml`, `sql-formatter`, `marked`, `qrcode`, `diff`) load only when their tool is opened, so the home page stays light.
 
 **Extras:** `Ctrl/⌘ K` or `/` opens search, dark mode, pin favourites, recent tools, and each tool remembers its last input in localStorage.
 

@@ -1,6 +1,6 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
 
-export type Category = 'Format' | 'Encode' | 'Generate' | 'Text' | 'Web';
+export type Category = 'Format' | 'Encode' | 'Generate' | 'Text' | 'Web' | 'System' | 'Numbers';
 
 export interface Tool {
   id: string;
@@ -12,7 +12,7 @@ export interface Tool {
   component: LazyExoticComponent<ComponentType>;
 }
 
-export const CATEGORIES: Category[] = ['Format', 'Encode', 'Generate', 'Text', 'Web'];
+export const CATEGORIES: Category[] = ['Format', 'Encode', 'Generate', 'Text', 'Web', 'System', 'Numbers'];
 
 export const TOOLS: Tool[] = [
   { id: 'json', name: 'JSON Formatter', description: 'Pretty-print, minify, validate and sort JSON.', category: 'Format', icon: '{ }', keywords: ['json', 'pretty', 'minify', 'validate'], component: lazy(() => import('./JsonFormatter')) },
@@ -29,6 +29,23 @@ export const TOOLS: Tool[] = [
   { id: 'diff', name: 'Text Diff', description: 'Compare two texts line by line or word by word.', category: 'Text', icon: '±', keywords: ['diff', 'compare', 'changes'], component: lazy(() => import('./TextDiff')) },
   { id: 'case', name: 'Case Converter', description: 'camelCase, snake_case, kebab-case and more.', category: 'Text', icon: 'Aa', keywords: ['case', 'camel', 'snake', 'kebab', 'pascal'], component: lazy(() => import('./CaseConverter')) },
   { id: 'words', name: 'Word Counter', description: 'Words, characters, lines and reading time.', category: 'Text', icon: '¶', keywords: ['count', 'words', 'characters', 'length'], component: lazy(() => import('./WordCounter')) },
+  { id: 'convert', name: 'JSON ↔ YAML ↔ CSV', description: 'Convert data between JSON, YAML and CSV.', category: 'Format', icon: '⇄', keywords: ['yaml', 'csv', 'convert', 'json', 'yml'], component: lazy(() => import('./DataConverter')) },
+  { id: 'json-to-ts', name: 'JSON → TypeScript', description: 'Turn a JSON sample into TypeScript types.', category: 'Format', icon: 'TS', keywords: ['typescript', 'interface', 'type', 'json', 'ts'], component: lazy(() => import('./JsonToTs')) },
+  { id: 'sql', name: 'SQL Formatter', description: 'Format SQL for Postgres, MySQL, SQLite and more.', category: 'Format', icon: 'SQL', keywords: ['sql', 'format', 'query', 'postgres', 'mysql'], component: lazy(() => import('./SqlFormatter')) },
+  { id: 'markdown', name: 'Markdown Preview', description: 'Live GitHub-style Markdown preview and HTML.', category: 'Format', icon: 'M↓', keywords: ['markdown', 'md', 'preview', 'html', 'readme'], component: lazy(() => import('./MarkdownPreview')) },
+  { id: 'escape', name: 'String Escape', description: 'Escape and unescape for JSON, JS, HTML, SQL, regex, shell.', category: 'Encode', icon: '\\n', keywords: ['escape', 'unescape', 'html', 'entities', 'quote'], component: lazy(() => import('./StringEscape')) },
+  { id: 'image-base64', name: 'Image → Base64', description: 'Image to data URI, with resize and compression.', category: 'Encode', icon: '🖼', keywords: ['image', 'base64', 'data uri', 'compress', 'webp'], component: lazy(() => import('./ImageBase64')) },
+  { id: 'fake', name: 'Lorem & Fake Data', description: 'Placeholder text and fake records for testing.', category: 'Generate', icon: 'Li', keywords: ['lorem', 'ipsum', 'fake', 'mock', 'data', 'dummy'], component: lazy(() => import('./FakeData')) },
+  { id: 'lines', name: 'Line Tools', description: 'Sort, dedupe, reverse, trim and count lines.', category: 'Text', icon: '≡', keywords: ['sort', 'dedupe', 'unique', 'lines', 'reverse', 'trim'], component: lazy(() => import('./LineTools')) },
+  { id: 'query', name: 'Query String Editor', description: 'Split a URL into parameters, edit them, rebuild it.', category: 'Web', icon: '?&', keywords: ['query', 'url', 'params', 'search'], component: lazy(() => import('./QueryString')) },
+  { id: 'curl', name: 'cURL → Code', description: 'Convert a curl command to fetch or axios.', category: 'Web', icon: '>_', keywords: ['curl', 'fetch', 'axios', 'http', 'request'], component: lazy(() => import('./CurlConverter')) },
+  { id: 'user-agent', name: 'User-Agent Parser', description: 'Browser, OS and device from a UA string.', category: 'Web', icon: 'UA', keywords: ['user agent', 'ua', 'browser', 'os'], component: lazy(() => import('./UserAgent')) },
+  { id: 'http-status', name: 'HTTP Status Codes', description: 'Searchable reference of HTTP status codes.', category: 'Web', icon: '404', keywords: ['http', 'status', 'code', 'error'], component: lazy(() => import('./HttpStatus')) },
+  { id: 'cron', name: 'Cron Parser', description: 'Cron in plain words, with the next run times.', category: 'System', icon: '⟳', keywords: ['cron', 'crontab', 'schedule', 'job'], component: lazy(() => import('./CronParser')) },
+  { id: 'cidr', name: 'CIDR Calculator', description: 'Subnet range, mask and host count for IPv4.', category: 'System', icon: '/24', keywords: ['cidr', 'subnet', 'ip', 'mask', 'network'], component: lazy(() => import('./CidrCalculator')) },
+  { id: 'chmod', name: 'chmod Calculator', description: 'Unix permissions: 755 ↔ rwxr-xr-x.', category: 'System', icon: 'rwx', keywords: ['chmod', 'permission', 'unix', 'linux'], component: lazy(() => import('./ChmodCalculator')) },
+  { id: 'base', name: 'Number Base Converter', description: 'Decimal, hex, binary, octal and bitwise ops.', category: 'Numbers', icon: '0x', keywords: ['hex', 'binary', 'octal', 'decimal', 'base', 'bitwise'], component: lazy(() => import('./BaseConverter')) },
+  { id: 'bytes', name: 'Byte Converter', description: 'KB, MiB, GB, bits and download time.', category: 'Numbers', icon: 'KB', keywords: ['bytes', 'kb', 'mb', 'gb', 'mib', 'size', 'bandwidth'], component: lazy(() => import('./ByteConverter')) },
 ];
 
 export function searchTools(q: string): Tool[] {
