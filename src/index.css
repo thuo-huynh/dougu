@@ -55,3 +55,14 @@ body {
     @apply mb-1.5 block text-xs font-semibold tracking-wide text-muted uppercase;
   }
 }
+
+/* Desktop app: title bar height, Windows font, and Mica when the shell applied it. */
+:root { --tb: 0px; --chrome: var(--panel); }
+html.desktop {
+  --tb: 2.5rem;
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+}
+html.desktop body { padding-top: var(--tb); }
+html.desktop.mica body { background: transparent; }
+html.desktop.mica { --bg: color-mix(in oklch, var(--bg) 72%, transparent); --chrome: transparent; }
+html.desktop.mica aside { background-color: color-mix(in oklch, var(--panel) 55%, transparent); }

@@ -34,3 +34,25 @@ npm run build   # static site in dist/
 ## Deploy on Vercel
 
 Import the repo at vercel.com/new. Vercel detects Vite, runs `npm run build`, and serves `dist/`. Routing uses `#/tool` URLs, so no rewrite rules are needed. Every push to `main` redeploys.
+
+## Desktop app (Windows)
+
+The same UI in a Tauri 2 window, with a tray icon, `Ctrl+Alt+Space` to bring it up with search open, close-to-tray, and file hashing done by the Rust Core straight from disk. Design: [docs/desktop-design.md](docs/desktop-design.md).
+
+```bash
+npm run desktop:dev     # needs Rust and the Tauri prerequisites (WebView2 on Windows)
+npm run desktop:build   # installer in target/release/bundle/nsis
+```
+
+CI builds the installer on every pull request and attaches it to the run as `workbench-windows-installer`.
+
+## Rust Core
+
+`crates/core` does the heavy work (hashing now, encryption next). The Web app uses it as WASM from `src/core/pkg`, which is committed so Vercel needs no Rust. After changing the Core, rebuild it:
+
+```bash
+rustup target add wasm32-unknown-unknown
+cargo install wasm-bindgen-cli --version 0.2.130
+npm run build:core
+cargo test -p workbench-core
+```

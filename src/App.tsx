@@ -2,6 +2,9 @@ import { Suspense, useCallback, useEffect, useState } from 'react';
 import { CATEGORIES, TOOLS, type Tool } from './tools';
 import { CommandPalette } from './components/CommandPalette';
 import { usePersisted } from './components/ui';
+import { TitleBar } from './components/TitleBar';
+import { isDesktop } from './core/platform';
+import { onShellEvents, setTrayPins } from './core/desktop';
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
@@ -88,6 +91,21 @@ export default function App() {
   const [menu, setMenu] = useState(false);
   const [pins, setPins] = usePersisted<string[]>('pins', []);
   const [recent, setRecent] = usePersisted<string[]>('recent', []);
+  // The Desktop app opens on the last Tool used; the logo still leads home.
+  useEffect(() => {
+    if (isDesktop && !window.location.hash && recent[0]) window.location.hash = `/${recent[0]}`;
+  }, []);
+
+  useEffect(() => {
+    let off = () => {};
+    onShellEvents({ openSearch: () => setPalette(true), openTool: (id) => (window.location.hash = `/${id}`) }).then((f) => (off = f));
+    return () => off();
+  }, []);
+
+  useEffect(() => {
+    setTrayPins(pins.map((id) => TOOLS.find((t) => t.id === id)).filter((t): t is Tool => !!t).map((t) => ({ id: t.id, name: t.name })));
+  }, [pins]);
+
   const togglePin = useCallback((id: string) => setPins((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id])), [setPins]);
 
   useEffect(() => {
@@ -115,15 +133,20 @@ export default function App() {
 
   return (
     <div className="min-h-full lg:flex">
-      <aside className={`fixed inset-y-0 left-0 z-40 w-64 shrink-0 overflow-y-auto border-r border-line bg-panel px-3 py-4 transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${menu ? 'translate-x-0' : '-translate-x-full'}`}>
-        <a href="#/" className="mb-4 flex items-center gap-2 px-2 font-bold tracking-tight">
-          <img src={`${import.meta.env.BASE_URL}favicon.svg`} className="size-7" alt="" />
-          Workbench
-        </a>
-        <button className="mb-4 flex w-full items-center justify-between rounded-lg border border-line px-3 py-2 text-sm text-muted hover:border-accent" onClick={() => setPalette(true)}>
-          Search tools
-          <kbd className="rounded border border-line px-1.5 font-mono text-xs">{isMac ? '⌘' : 'Ctrl'} K</kbd>
-        </button>
+      {isDesktop && <TitleBar onSearch={() => setPalette(true)} />}
+      <aside className={`fixed top-[var(--tb)] bottom-0 left-0 z-40 w-64 shrink-0 overflow-y-auto border-r border-line bg-panel px-3 py-4 transition-transform lg:sticky lg:h-[calc(100vh-var(--tb))] lg:translate-x-0 ${menu ? 'translate-x-0' : '-translate-x-full'}`}>
+        {!isDesktop && (
+          <>
+            <a href="#/" className="mb-4 flex items-center gap-2 px-2 font-bold tracking-tight">
+              <img src={`${import.meta.env.BASE_URL}favicon.svg`} className="size-7" alt="" />
+              Workbench
+            </a>
+            <button className="mb-4 flex w-full items-center justify-between rounded-lg border border-line px-3 py-2 text-sm text-muted hover:border-accent" onClick={() => setPalette(true)}>
+              Search tools
+              <kbd className="rounded border border-line px-1.5 font-mono text-xs">{isMac ? '⌘' : 'Ctrl'} K</kbd>
+            </button>
+          </>
+        )}
         <nav>
           {CATEGORIES.map((c) => (
             <div key={c} className="mb-3">
@@ -145,7 +168,7 @@ export default function App() {
       {menu && <div className="fixed inset-0 z-30 bg-black/30 lg:hidden" onClick={() => setMenu(false)} />}
 
       <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-line bg-[var(--bg)]/85 px-4 py-3 backdrop-blur lg:px-8">
+        <header className="sticky top-[var(--tb)] z-20 flex items-center gap-3 border-b border-line bg-[var(--bg)]/85 px-4 py-3 backdrop-blur lg:px-8">
           <button className="btn !px-2 lg:hidden" onClick={() => setMenu(true)} aria-label="Open menu">☰</button>
           {tool ? (
             <div className="min-w-0">
