@@ -16,5 +16,10 @@
     "desktop:dev": "npm run dev -w @dougu/desktop --",
     "desktop:build": "npm run build -w @dougu/desktop --",
     "screenshots": "node scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "gifenc": "^1.0.3",
+    "playwright": "^1.63.0",
+    "pngjs": "^7.0.0"
   }
 }
