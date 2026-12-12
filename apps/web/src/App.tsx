@@ -3,10 +3,9 @@ import { CATEGORIES, TOOLS, type Tool } from './tools';
 import { CommandPalette } from './components/CommandPalette';
 import { usePersisted } from './components/ui';
 import { TitleBar } from './components/TitleBar';
-import { isDesktop } from './core/platform';
+import { isDesktop, isMac } from './core/platform';
 import { onShellEvents, setTrayPins } from './core/desktop';
 
-const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
 function useHashRoute() {
   const read = () => window.location.hash.replace(/^#\/?/, '');

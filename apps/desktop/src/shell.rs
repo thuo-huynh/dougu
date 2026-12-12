@@ -12,6 +12,16 @@ use tauri_plugin_notification::NotificationExt;
 const TRAY_ID: &str = "main";
 const HIDDEN_NOTICE_MARKER: &str = "tray-notice-shown";
 
+#[cfg(target_os = "macos")]
+const SHORTCUT_LABEL: &str = "Ctrl+Option+Space";
+#[cfg(not(target_os = "macos"))]
+const SHORTCUT_LABEL: &str = "Ctrl+Alt+Space";
+
+#[cfg(target_os = "macos")]
+const HIDDEN_NOTICE: &str = "It's in the menu bar. Press Ctrl+Option+Space to bring it back, or use Quit in the menu bar icon.";
+#[cfg(not(target_os = "macos"))]
+const HIDDEN_NOTICE: &str = "It's in the tray. Press Ctrl+Alt+Space to bring it back, or use Quit in the tray menu.";
+
 /// Whether Mica was applied, so the UI can switch to a translucent background.
 #[derive(Default)]
 struct Effects(Mutex<bool>);
@@ -104,7 +114,7 @@ pub fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
 
     if let Err(e) = app.global_shortcut().register(default_shortcut()) {
         // Another app may own the combination; the window still works without it.
-        eprintln!("could not register Ctrl+Alt+Space: {e}");
+        eprintln!("could not register {SHORTCUT_LABEL}: {e}");
     }
     Ok(())
 }
@@ -132,7 +142,7 @@ fn notify_once(app: &AppHandle) {
         .notification()
         .builder()
         .title("Dougu is still running")
-        .body("It's in the tray. Press Ctrl+Alt+Space to bring it back, or use Quit in the tray menu.")
+        .body(HIDDEN_NOTICE)
         .show();
 }
 

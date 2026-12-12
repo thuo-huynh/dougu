@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-
-const isMac = /Mac/.test(navigator.platform);
+import { isMac } from '../core/platform';
 
 /** The Desktop app's own title bar: logo, Tool search and window buttons in one row. */
 export function TitleBar({ onSearch }: { onSearch: () => void }) {

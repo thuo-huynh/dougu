@@ -31,7 +31,12 @@
   },
   "bundle": {
     "active": true,
-    "targets": "all",
+    "targets": [
+      "nsis",
+      "dmg",
+      "appimage",
+      "deb"
+    ],
     "publisher": "thuo-huynh",
     "shortDescription": "Developer tools that run on your machine",
     "category": "DeveloperTool",

@@ -66,4 +66,4 @@ Xem phần [Build from source](README.md#build-from-source) trong README tiếng
 
 ## Giấy phép
 
-Dougu là mã nguồn mở xem được (source-available) theo [PolyForm Noncommercial License 1.0.0](LICENSE.md). Ai cũng có thể dùng, sửa và chia sẻ cho mục đích phi thương mại: dùng cá nhân, học tập, nghiên cứu, dự án sở thích, tổ chức phi lợi nhuận. Không được dùng cho mục đích thương mại.
+Dougu công khai mã nguồn (source-available, không phải open source) theo [PolyForm Noncommercial License 1.0.0](LICENSE.md). Ai cũng có thể dùng, sửa và chia sẻ cho mục đích phi thương mại: dùng cá nhân, học tập, nghiên cứu, dự án sở thích, tổ chức phi lợi nhuận. Không được dùng cho mục đích thương mại. Lý do xem ở [docs/adr/0002](docs/adr/0002-polyform-noncommercial-license.md).

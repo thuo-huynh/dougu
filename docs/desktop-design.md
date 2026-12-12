@@ -24,7 +24,7 @@ A Settings entry at the bottom of the sidebar, in both apps.
 | --- | --- | --- | --- |
 | Light / dark / follow system | yes | yes | follow system |
 | Global shortcut | | yes | `Ctrl+Alt+Space` |
-| Notes folder | | yes | `Documents\Dougu Notes` |
+| Notes folder | | yes | `Dougu Notes` in the Documents folder |
 | Start with the computer | | yes | off |
 | Update automatically | | yes | on |
 

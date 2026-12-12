@@ -51,16 +51,38 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf
       - run: npm ci
-      - name: Check the app version matches the tag
+      - name: Check every version matches the tag
         shell: bash
         run: |
-          v=$(node -p "require('./apps/desktop/tauri.conf.json').version")
-          [ "v$v" = "$TAG" ] || { echo "tauri.conf.json version is $v but the tag is $TAG"; exit 1; }
+          for f in package.json apps/web/package.json apps/desktop/package.json apps/desktop/tauri.conf.json; do
+            v=$(node -p "require('./$f').version")
+            [ "v$v" = "$TAG" ] || { echo "$f has version $v but the tag is $TAG"; exit 1; }
+          done
+          v=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          [ "v$v" = "$TAG" ] || { echo "Cargo.toml has version $v but the tag is $TAG"; exit 1; }
       - run: npm run desktop:build -- ${{ matrix.args }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dougu-${{ runner.os }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+
+  # One job creates the release, so the three builds never race to create it.
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - run: ls -la dist
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.TAG }}
           name: Dougu ${{ env.TAG }}
           generate_release_notes: true
-          files: ${{ matrix.files }}
+          files: dist/*
           fail_on_unmatched_files: true

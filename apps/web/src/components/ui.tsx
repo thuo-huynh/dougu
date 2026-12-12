@@ -111,6 +111,7 @@ export function Panel({ children, className = '' }: { children: ReactNode; class
 export function usePersisted<T>(key: string, initial: T) {
   const [v, setV] = useState<T>(() => {
     try {
+      // `wb:` (from the old name, Workbench) is kept so saved input survives the rename.
       const raw = localStorage.getItem(`wb:${key}`);
       return raw === null ? initial : (JSON.parse(raw) as T);
     } catch {
