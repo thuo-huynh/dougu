@@ -1,4 +1,4 @@
-# Dogu
+# Dougu
 
 A set of developer tools that run on the user's own machine, in a browser or as an installed app. Nothing the user types is sent anywhere. (Formerly Workbench. *Dōgu*, 道具, is Japanese for the tools of a trade.)
 
@@ -13,11 +13,11 @@ The heading a **Tool** is listed under, such as Crypto or Format.
 _Avoid_: category, section
 
 **Web app**:
-**Dogu** opened as a website in a browser.
+**Dougu** opened as a website in a browser.
 _Avoid_: site, online version
 
 **Desktop app**:
-**Dogu** installed on a computer (Windows, macOS or Linux). Has the same **Tools** as the **Web app**, plus a global shortcut, a tray icon and **Notes** kept as files on disk.
+**Dougu** installed on a computer (Windows, macOS or Linux). Has the same **Tools** as the **Web app**, plus a global shortcut, a tray icon and **Notes** kept as files on disk.
 _Avoid_: native app, client
 
 **Core**:
@@ -37,7 +37,7 @@ A key combination, `Ctrl+Alt+Space` unless the user changes it, that brings up t
 _Avoid_: hotkey, launcher
 
 **Platform**:
-Where **Dogu** runs: the browser, Windows, macOS or Linux. Phones and tablets are not a **Platform** yet.
+Where **Dougu** runs: the browser, Windows, macOS or Linux. Phones and tablets are not a **Platform** yet.
 _Avoid_: target, OS build
 
 ## Relationships
