@@ -1,6 +1,6 @@
 [package]
-name = "workbench-core-wasm"
-description = "WASM bindings for workbench-core, used by the Web app."
+name = "dougu-core-wasm"
+description = "WASM bindings for dougu-core, used by the Web app."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -10,5 +10,5 @@ publish = false
 crate-type = ["cdylib"]
 
 [dependencies]
-workbench-core = { path = "../core" }
+dougu-core = { path = "../core" }
 wasm-bindgen = "=0.2.130"

@@ -1,4 +1,4 @@
-# Workbench
+# Dougu
 
 A personal collection of small developer tools. Everything runs in the browser; nothing is sent to a server.
 
@@ -44,7 +44,7 @@ npm run desktop:dev     # needs Rust and the Tauri prerequisites (WebView2 on Wi
 npm run desktop:build   # installer in target/release/bundle/nsis
 ```
 
-CI builds the installer on every pull request and attaches it to the run as `workbench-windows-installer`.
+CI builds the installer on every pull request and attaches it to the run as `dougu-windows-installer`.
 
 To release, set the version in `src-tauri/tauri.conf.json`, merge, and push a matching tag (`git tag v0.2.0 && git push origin v0.2.0`). The Release workflow builds the installer and publishes it as a GitHub Release.
 
@@ -56,5 +56,5 @@ To release, set the version in `src-tauri/tauri.conf.json`, merge, and push a ma
 rustup target add wasm32-unknown-unknown
 cargo install wasm-bindgen-cli --version 0.2.130
 npm run build:core
-cargo test -p workbench-core
+cargo test -p dougu-core
 ```

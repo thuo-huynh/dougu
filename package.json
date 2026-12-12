@@ -1,42 +1,20 @@
 {
-  "name": "toolbox",
+  "name": "dougu",
   "private": true,
-  "version": "0.0.0",
-  "type": "module",
+  "version": "0.2.0",
+  "workspaces": [
+    "apps/web",
+    "apps/desktop"
+  ],
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "oxlint",
-    "preview": "vite preview",
-    "test": "vitest run",
+    "dev": "npm run dev -w @dougu/web",
+    "build": "npm run build -w @dougu/web",
+    "preview": "npm run preview -w @dougu/web",
+    "test": "npm test -w @dougu/web",
+    "lint": "npm run lint -w @dougu/web",
     "build:core": "bash scripts/build-core.sh",
-    "tauri": "tauri",
-    "desktop:dev": "tauri dev",
-    "desktop:build": "tauri build"
-  },
-  "dependencies": {
-    "@tauri-apps/api": "^2.13.0",
-    "@tauri-apps/plugin-dialog": "^2.9.0",
-    "diff": "^9.0.0",
-    "marked": "^18.4.1",
-    "qrcode": "^1.5.4",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "sql-formatter": "^15.10.0",
-    "yaml": "^2.9.1"
-  },
-  "devDependencies": {
-    "@tailwindcss/vite": "^4.3.5",
-    "@tauri-apps/cli": "^2.13.0",
-    "@types/node": "^26.6.6",
-    "@types/qrcode": "^1.5.6",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
-    "oxlint": "^1.94.0",
-    "tailwindcss": "^4.3.5",
-    "typescript": "~7.0.2",
-    "vite": "^8.4.0",
-    "vitest": "^5.1.2"
+    "desktop:dev": "npm run dev -w @dougu/desktop --",
+    "desktop:build": "npm run build -w @dougu/desktop --",
+    "screenshots": "node scripts/screenshots.mjs"
   }
 }

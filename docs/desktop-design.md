@@ -1,19 +1,20 @@
 # Desktop app design
 
-The Desktop app is Workbench installed on Windows: the same Tools as the Web app, in a Tauri 2 window. See `CONTEXT.md` for the words used here and `docs/adr/0001-tauri-desktop-sharing-the-web-ui.md` for why Tauri.
+The Desktop app is Dougu installed on Windows, macOS or Linux: the same Tools as the Web app, in a Tauri 2 window. See `CONTEXT.md` for the words used here and `docs/adr/0001-tauri-desktop-sharing-the-web-ui.md` for why Tauri.
 
 ## Window
 
-- Frameless window with its own title bar: logo, Tool search and the minimise, maximise and close buttons share one row. Mica background on Windows 11.
-- Same layout as the Web app: Groups in the sidebar, the open Tool on the right. Only the look changes: Segoe UI Variable, the Windows accent colour, light or dark following Windows.
+- Windows and Linux: frameless window with its own title bar: logo, Tool search and the minimise, maximise and close buttons share one row. Mica background on Windows 11.
+- macOS: the system traffic lights sit in the top-left of the same title bar (overlay title bar), and Dougu draws no window buttons of its own.
+- Same layout as the Web app: Groups in the sidebar, the open Tool on the right. Only the look changes: the system font, light or dark following the system.
 - Opens on the last Tool used. The logo leads to the home grid.
 - One window. Popping a Tool out into its own window comes later.
 
 ## Tray and Global shortcut
 
-- Close (X) hides the window to the tray. The first time, a notification says Workbench is still running there. Quit is in the tray menu.
-- Tray menu: Open Workbench, the pinned Tools (each opens that Tool), New note, Settings, Quit.
-- The Global shortcut (`Ctrl+Alt+Space` by default) brings the window to the front with Tool search open.
+- Close (X) hides the window to the tray. The first time, a notification says Dougu is still running there. Quit is in the tray menu.
+- Tray menu: Open Dougu, the pinned Tools (each opens that Tool), New note, Settings, Quit.
+- The Global shortcut (`Ctrl+Alt+Space` by default, `Ctrl+Option+Space` on macOS) brings the window to the front with Tool search open.
 
 ## Settings
 
@@ -23,8 +24,8 @@ A Settings entry at the bottom of the sidebar, in both apps.
 | --- | --- | --- | --- |
 | Light / dark / follow system | yes | yes | follow system |
 | Global shortcut | | yes | `Ctrl+Alt+Space` |
-| Notes folder | | yes | `Documents\Workbench Notes` |
-| Start with Windows | | yes | off |
+| Notes folder | | yes | `Documents\Dougu Notes` |
+| Start with the computer | | yes | off |
 | Update automatically | | yes | on |
 
 ## Notes

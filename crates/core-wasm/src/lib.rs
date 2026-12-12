@@ -1,8 +1,8 @@
-//! Thin wasm-bindgen layer over workbench-core. Results cross as JSON strings
+//! Thin wasm-bindgen layer over dougu-core. Results cross as JSON strings
 //! so the JS side needs no extra glue.
 
 use wasm_bindgen::prelude::*;
-use workbench_core::hash::{self, Algorithm, MultiHasher};
+use dougu_core::hash::{self, Algorithm, MultiHasher};
 
 fn parse_algorithms(list: &str) -> Result<Vec<Algorithm>, JsError> {
     list.split(',')
@@ -11,7 +11,7 @@ fn parse_algorithms(list: &str) -> Result<Vec<Algorithm>, JsError> {
         .collect()
 }
 
-fn digests_json(d: Vec<workbench_core::Digest>) -> String {
+fn digests_json(d: Vec<dougu_core::Digest>) -> String {
     let fields: Vec<String> = d.into_iter().map(|x| format!("\"{}\":\"{}\"", x.algorithm.id(), x.hex)).collect();
     format!("{{{}}}", fields.join(","))
 }
