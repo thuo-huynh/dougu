@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://toolbox-theta-lake.vercel.app"><b>Open in the browser</b></a> ·
+  <a href="https://dougu.vercel.app"><b>Open in the browser</b></a> ·
   <a href="https://github.com/thuo-huynh/dougu/releases/latest"><b>Download</b></a> ·
   <a href="README.vi.md">Tiếng Việt</a>
 </p>
@@ -56,7 +56,7 @@ Pin your favourites, jump back to recent tools, switch light or dark. Each tool 
 
 | Platform | How |
 |---|---|
-| **Browser** | [toolbox-theta-lake.vercel.app](https://toolbox-theta-lake.vercel.app), nothing to install |
+| **Browser** | [dougu.vercel.app](https://dougu.vercel.app), nothing to install |
 | **Windows 10/11** | `Dougu_x.y.z_x64-setup.exe` from [Releases](https://github.com/thuo-huynh/dougu/releases/latest) |
 | **macOS 11+** (Apple Silicon and Intel) | `Dougu_x.y.z_universal.dmg` from [Releases](https://github.com/thuo-huynh/dougu/releases/latest) |
 | **Linux** | `.AppImage` or `.deb` from [Releases](https://github.com/thuo-huynh/dougu/releases/latest) |
