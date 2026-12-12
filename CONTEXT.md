@@ -1,6 +1,6 @@
 # Dogu
 
-A set of developer tools that run on the user's own machine, in a browser or as an installed app. Nothing the user types is sent anywhere. (Formerly Workbench; *dogu* is Korean for "tool".)
+A set of developer tools that run on the user's own machine, in a browser or as an installed app. Nothing the user types is sent anywhere. (Formerly Workbench. *Dōgu*, 道具, is Japanese for the tools of a trade.)
 
 ## Language
 
