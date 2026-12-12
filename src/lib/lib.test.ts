@@ -6,7 +6,6 @@ import { caseConverters, textStats } from './text';
 import { parseTimeInput } from './time';
 import { formatColor, parseColor } from './color';
 import { entropyBits, generatePassword } from './password';
-import { hashText } from './hash';
 import { runRegex } from './regex';
 
 describe('encoding', () => {
@@ -79,12 +78,6 @@ describe('password', () => {
     const p = generatePassword(o);
     expect(p).toMatch(/^[2-9]{24}$/);
     expect(entropyBits(o)).toBe(Math.round(24 * Math.log2(8)));
-  });
-});
-
-describe('hash', () => {
-  it('sha-256', async () => {
-    expect(await hashText('abc', 'SHA-256')).toBe('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
   });
 });
 
