@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://toolbox-theta-lake.vercel.app"><b>Mở trên trình duyệt</b></a> ·
+  <a href="https://dougu-dev.vercel.app"><b>Mở trên trình duyệt</b></a> ·
   <a href="https://github.com/thuo-huynh/dougu/releases/latest"><b>Tải về</b></a> ·
   <a href="README.md">English</a>
 </p>
@@ -50,8 +50,8 @@ Ghim công cụ hay dùng, mở lại công cụ gần đây, đổi sáng tối
 
 | Nền tảng | Cách dùng |
 |---|---|
-| **Trình duyệt** | [toolbox-theta-lake.vercel.app](https://toolbox-theta-lake.vercel.app), không cần cài |
-| **Windows 10/11** | `Dougu_x.y.z_x64-setup.exe` ở [Releases](https://github.com/thuo-huynh/dougu/releases/latest) |
+| **Trình duyệt** | [dougu-dev.vercel.app](https://dougu-dev.vercel.app), không cần cài |
+| **Windows 10/11** | `Dougu_x.y.z_x64-setup.exe` (bộ cài) hoặc `Dougu_x.y.z_x64-portable.exe` (không cần cài, mở là chạy) ở [Releases](https://github.com/thuo-huynh/dougu/releases/latest) |
 | **macOS 11+** (Apple Silicon và Intel) | `Dougu_x.y.z_universal.dmg` ở [Releases](https://github.com/thuo-huynh/dougu/releases/latest) |
 | **Linux** | `.AppImage` hoặc `.deb` ở [Releases](https://github.com/thuo-huynh/dougu/releases/latest) |
 
