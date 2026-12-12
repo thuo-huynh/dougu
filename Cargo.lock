@@ -856,7 +856,7 @@ dependencies = [
 
 [[package]]
 name = "dougu"
-version = "0.2.0"
+version = "1.0.0"
 dependencies = [
  "dougu-core",
  "serde",
@@ -873,7 +873,7 @@ dependencies = [
 
 [[package]]
 name = "dougu-core"
-version = "0.2.0"
+version = "1.0.0"
 dependencies = [
  "blake3",
  "crc32fast",
@@ -888,7 +888,7 @@ dependencies = [
 
 [[package]]
 name = "dougu-core-wasm"
-version = "0.2.0"
+version = "1.0.0"
 dependencies = [
  "dougu-core",
  "wasm-bindgen",

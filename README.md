@@ -117,7 +117,7 @@ npm run build && npm run screenshots
 
 ### Release
 
-Set the same version in `package.json`, `apps/web/package.json`, `apps/desktop/package.json`, `apps/desktop/tauri.conf.json` and `Cargo.toml` (the Release workflow checks they match the tag), merge, and push a matching tag (`git tag v0.2.0 && git push origin v0.2.0`). The Release workflow builds Windows, macOS and Linux installers and publishes them as a GitHub Release.
+Set the same version in `package.json`, `apps/web/package.json`, `apps/desktop/package.json`, `apps/desktop/tauri.conf.json` and `Cargo.toml` (the Release workflow checks they match the tag), merge, and push a matching tag (`git tag v1.0.0 && git push origin v1.0.0`). The Release workflow builds Windows, macOS and Linux installers and publishes them as a GitHub Release.
 
 ## License
 
