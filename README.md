@@ -46,6 +46,8 @@ npm run desktop:build   # installer in target/release/bundle/nsis
 
 CI builds the installer on every pull request and attaches it to the run as `workbench-windows-installer`.
 
+To release, set the version in `src-tauri/tauri.conf.json`, merge, and push a matching tag (`git tag v0.2.0 && git push origin v0.2.0`). The Release workflow builds the installer and publishes it as a GitHub Release.
+
 ## Rust Core
 
 `crates/core` does the heavy work (hashing now, encryption next). The Web app uses it as WASM from `src/core/pkg`, which is committed so Vercel needs no Rust. After changing the Core, rebuild it:
