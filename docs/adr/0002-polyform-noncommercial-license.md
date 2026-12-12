@@ -1,0 +1,3 @@
+# Dougu is source-available under PolyForm Noncommercial, not open source
+
+When the repository went public, the owner wanted anyone to read, change and share Dougu, but not to sell it or use it commercially. No OSI open-source license allows that restriction, so we chose PolyForm Noncommercial 1.0.0, which is written for software, over CC BY-NC-SA (meant for creative works, not code) and over MIT (which allows commercial use). The cost is that Dougu is "source-available" rather than "open source": some companies and package registries will not use it, and outside contributions come in under the same noncommercial terms. A separate commercial license can be offered later without changing this one.

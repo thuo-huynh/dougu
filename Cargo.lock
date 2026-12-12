@@ -855,6 +855,46 @@ dependencies = [
 ]
 
 [[package]]
+name = "dougu"
+version = "0.2.0"
+dependencies = [
+ "dougu-core",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-dialog",
+ "tauri-plugin-global-shortcut",
+ "tauri-plugin-notification",
+ "tauri-plugin-single-instance",
+ "tauri-plugin-window-state",
+ "window-vibrancy 0.6.0",
+]
+
+[[package]]
+name = "dougu-core"
+version = "0.2.0"
+dependencies = [
+ "blake3",
+ "crc32fast",
+ "digest 0.10.7",
+ "hex",
+ "hmac",
+ "md-5",
+ "sha1",
+ "sha2 0.10.9",
+ "sha3",
+]
+
+[[package]]
+name = "dougu-core-wasm"
+version = "0.2.0"
+dependencies = [
+ "dougu-core",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "dpi"
 version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4883,46 +4923,6 @@ name = "wit-bindgen"
 version = "0.57.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
-
-[[package]]
-name = "workbench"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-plugin-dialog",
- "tauri-plugin-global-shortcut",
- "tauri-plugin-notification",
- "tauri-plugin-single-instance",
- "tauri-plugin-window-state",
- "window-vibrancy 0.6.0",
- "workbench-core",
-]
-
-[[package]]
-name = "workbench-core"
-version = "0.1.0"
-dependencies = [
- "blake3",
- "crc32fast",
- "digest 0.10.7",
- "hex",
- "hmac",
- "md-5",
- "sha1",
- "sha2 0.10.9",
- "sha3",
-]
-
-[[package]]
-name = "workbench-core-wasm"
-version = "0.1.0"
-dependencies = [
- "wasm-bindgen",
- "workbench-core",
-]
 
 [[package]]
 name = "writeable"

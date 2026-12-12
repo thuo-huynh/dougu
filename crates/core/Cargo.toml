@@ -1,6 +1,6 @@
 [package]
-name = "workbench-core"
-description = "The heavy work behind Workbench: hashing and (later) encryption, shared by the Web app (WASM) and the Desktop app."
+name = "dougu-core"
+description = "The heavy work behind Dougu: hashing and (later) encryption, shared by the Web app (WASM) and the Desktop app."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
